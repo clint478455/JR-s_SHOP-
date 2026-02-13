@@ -1,0 +1,1721 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JR's SHOP - Produits Apple Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #FFFFFF;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: twinkle 3s infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+            z-index: 1;
+            position: relative;
+        }
+        header p {
+            font-size: 1.2rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            z-index: 1;
+            position: relative;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        nav {
+            background: rgba(0,0,0,0.9);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav li {
+            margin: 0 1rem;
+        }
+        nav a {
+            color: #FFD700;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        nav a:hover {
+            color: #FFFFFF;
+            background: rgba(255,215,0,0.2);
+            transform: translateY(-2px);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 100%), url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1920&h=1080&fit=crop&auto=format&q=80') center/cover no-repeat;
+            border-radius: 0;
+            margin-bottom: 0;
+            backdrop-filter: blur(2px);
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,215,0,0.1) 0%, rgba(255,107,53,0.1) 100%);
+            animation: shimmer 3s ease-in-out infinite alternate;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+        .hero h2 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: #FFFFFF;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            animation: slideInLeft 1s ease-out;
+            font-weight: 900;
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: slideInRight 1s ease-out 0.3s both;
+            font-weight: 300;
+        }
+        @keyframes shimmer {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+        .hero-buttons {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+        .btn.secondary {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid #FFD700;
+            color: #FFD700;
+        }
+        .btn.secondary:hover {
+            background: #FFD700;
+            color: #000000;
+        }
+        .products-showcase {
+            text-align: center;
+            padding: 4rem 0;
+            background: #000000;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+        .products-showcase h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0;
+        }
+        .products-billboard {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            margin-bottom: 3rem;
+        }
+        .billboard-slides {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 1s ease-in-out;
+        }
+        .billboard-slide {
+            flex: 0 0 100%;
+            position: relative;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 100%;
+        }
+        .billboard-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: opacity 0.5s ease;
+        }
+        .billboard-slide:hover img {
+            opacity: 1;
+        }
+        .billboard-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 2;
+            background: rgba(0,0,0,0.7);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid #FFD700;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .billboard-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        .billboard-content p {
+            font-size: 1.2rem;
+            color: #FFFFFF;
+            margin-bottom: 1.5rem;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+        .billboard-content .btn {
+            background: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+            color: #000000;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255,215,0,0.3);
+        }
+        .billboard-content .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,215,0,0.5);
+        }
+        .billboard-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .indicator.active {
+            background: #FFD700;
+            transform: scale(1.2);
+        }
+        .view-all-container {
+            margin-top: 2rem;
+        }
+        .btn.primary {
+            background: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+            color: #000000;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .btn.primary:hover {
+            background: linear-gradient(135deg, #FF6B35 0%, #FFD700 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,215,0,0.4);
+        }
+        .search-container {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+        .search-input-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+        }
+        .suggestions {
+            background: rgba(0,0,0,0.95);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            display: none;
+            max-width: 400px;
+            text-align: center;
+        }
+        .suggestions h4 {
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+        .suggestions ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .suggestions li {
+            color: #FFFFFF;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .suggestions li:hover {
+            background: rgba(255,215,0,0.2);
+        }
+        .search-input {
+            padding: 0.8rem 1.2rem;
+            border: 2px solid rgba(255,215,0,0.5);
+            border-radius: 50px;
+            background: rgba(255,255,255,0.1);
+            color: #FFD700;
+            font-size: 1rem;
+            width: 300px;
+            backdrop-filter: blur(10px);
+            outline: none;
+            transition: all 0.3s;
+        }
+        .search-input::placeholder {
+            color: rgba(255,215,0,0.7);
+        }
+        .search-input:focus {
+            border-color: #FFD700;
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 0 10px rgba(255,215,0,0.3);
+        }
+        .search-btn {
+            background: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #000000;
+        }
+        .search-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255,215,0,0.3);
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .features {
+            text-align: center;
+            padding: 4rem 0;
+            background: #000000;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        .features h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .feature-item {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        .feature-item i {
+            font-size: 3rem;
+            color: #FFD700;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .feature-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+        }
+        .feature-item p {
+            color: #FFFFFF;
+            line-height: 1.6;
+        }
+        .products {
+            display: flex;
+            overflow-x: auto;
+            gap: 3rem;
+            padding: 2rem 1rem;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        .products::-webkit-scrollbar {
+            display: none;
+        }
+        .products {
+            scrollbar-width: none;
+        }
+        .product {
+            text-align: center;
+            transition: all 0.3s ease;
+            flex: 0 0 320px;
+            min-width: 320px;
+            padding: 1rem;
+        }
+        .product:hover {
+            transform: translateY(-5px);
+        }
+        .product.highlight {
+            border: 3px solid #FFD700;
+            box-shadow: 0 0 20px rgba(255,215,0,0.5);
+            animation: highlightPulse 1s ease-in-out;
+        }
+        @keyframes highlightPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        .product img {
+            max-width: 100%;
+            height: 280px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+            border-radius: 0;
+            border: none;
+        }
+        .product:hover img {
+            transform: scale(1.08) rotate(1deg);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+            filter: brightness(1.1);
+        }
+        .product h3 {
+            margin: 1rem 0 0.5rem 0;
+            color: #FFD700;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        .product p {
+            color: #FFFFFF;
+            margin: 0.5rem 0;
+        }
+        .product .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #FFD700;
+            margin: 1rem 0;
+        }
+        .btn {
+            background: linear-gradient(135deg, #FFD700 0%, #D4AF37 100%);
+            color: #000000;
+            border: 3px solid #FFD700;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(255,215,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .btn:hover::before {
+            left: 100%;
+        }
+        .btn:hover {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFD700 100%);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(255,215,0,0.4);
+            border-color: #FFFFFF;
+        }
+        .cart {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 2px solid rgba(102, 126, 234, 0.5);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite, glow 2s ease-in-out infinite;
+            z-index: 1001;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4); }
+            50% { box-shadow: 0 8px 25px rgba(102, 126, 234, 0.7), 0 0 20px rgba(240, 147, 251, 0.3); }
+        }
+        .cart:hover {
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6), 0 0 30px rgba(240, 147, 251, 0.4);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+        .cart i {
+            font-size: 1.6rem;
+            color: #FFFFFF;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        .cart:hover i {
+            transform: rotate(-10deg) scale(1.1);
+        }
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: #FFFFFF;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 2px 8px rgba(240, 147, 251, 0.5);
+        }
+        footer {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #FFD700;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            position: relative;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FFD700, #FF6B35, #F7931E);
+        }
+        .categories {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .category-btn {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,215,0,0.5);
+            color: #FFD700;
+            padding: 0.8rem 1.5rem;
+            margin: 0 0.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+        .category-btn.active {
+            background: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+            color: #000000;
+            border-color: #FFD700;
+        }
+        .category-btn:hover {
+            background: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+            color: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,215,0,0.3);
+        }
+        .social-links {
+            margin-top: 1rem;
+        }
+        .social-links a {
+            color: #FFD700;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: all 0.3s;
+        }
+        .social-links a:hover {
+            color: #FFFFFF;
+            transform: scale(1.2);
+        }
+
+        /* Chat System Styles */
+        .chat-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255,215,0,0.3);
+            animation: float 3s ease-in-out infinite;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        .chat-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255,215,0,0.5);
+        }
+
+        /* WhatsApp Button Styles */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            animation: float 3s ease-in-out infinite;
+            z-index: 1000;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: #FFFFFF;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+        }
+        .chat-notification {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #FF6B35;
+            color: #FFFFFF;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: none;
+        }
+        .chat-modal {
+            display: none;
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            z-index: 1001;
+            flex-direction: column;
+            border: 2px solid #FFD700;
+            overflow: hidden;
+        }
+        .chat-modal.active {
+            display: flex;
+        }
+        .chat-header {
+            background: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+            color: #000000;
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            position: relative;
+        }
+        .chat-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #000000;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .chat-close:hover {
+            transform: scale(1.2);
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: rgba(0,0,0,0.1);
+        }
+        .chat-message {
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        .chat-message.user {
+            background: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+            color: #000000;
+            margin-left: auto;
+            text-align: right;
+        }
+        .chat-message.seller {
+            background: rgba(255,255,255,0.1);
+            color: #FFFFFF;
+            margin-right: auto;
+        }
+        .chat-input-area {
+            padding: 1rem;
+            background: rgba(0,0,0,0.2);
+            border-top: 1px solid rgba(255,215,0,0.3);
+        }
+        .chat-input-container {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid rgba(255,215,0,0.3);
+            border-radius: 20px;
+            background: rgba(0,0,0,0.5);
+            color: #FFFFFF;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .chat-input:focus {
+            border-color: #FFD700;
+            background: rgba(255,255,255,0.1);
+        }
+        .chat-send-btn {
+            background: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #000000;
+            transition: all 0.3s;
+        }
+        .chat-send-btn:hover {
+            transform: scale(1.1);
+        }
+        .chat-typing {
+            padding: 0.5rem 1rem;
+            color: #FFD700;
+            font-style: italic;
+            display: none;
+        }
+        .chat-online-status {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .chat-online-dot {
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        .buy-sell-options {
+            text-align: center;
+            padding: 4rem 0;
+            background: #000000;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+        .buy-sell-options h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .option-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        .option-icon {
+            font-size: 3rem;
+            color: #FFD700;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .option-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+        }
+        .option-card p {
+            color: #FFFFFF;
+            line-height: 1.6;
+        }
+        .products-services {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.02) 100%);
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+        .products-services h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: #FFD700;
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease-out;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            background: linear-gradient(45deg, #FFD700, #FF6B35, #F7931E);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .services-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 3rem;
+            margin-top: 2rem;
+            align-items: stretch;
+        }
+        .service-category {
+            background: rgba(255,255,255,0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            transition: all 0.4s ease;
+            flex: 1;
+            min-width: 280px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            border: 2px solid rgba(255,215,0,0.3);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        .category-icon {
+            font-size: 4rem;
+            color: #FFD700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .service-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FFD700, #FF6B35, #F7931E);
+        }
+        .service-category:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+            background: rgba(255,255,255,0.18);
+            border-color: #FFD700;
+        }
+        .service-category h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #FFD700;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            text-align: center;
+            position: relative;
+        }
+        .service-category h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #FFD700, #FF6B35);
+            border-radius: 2px;
+        }
+        .service-category ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+        .service-category li {
+            color: #FFFFFF;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 0.5rem 1rem;
+            background: rgba(255,215,0,0.1);
+            border-radius: 25px;
+            border: 1px solid rgba(255,215,0,0.3);
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+        .service-category li:hover {
+            color: #FFD700;
+            background: rgba(255,215,0,0.2);
+            border-color: #FFD700;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255,215,0,0.3);
+        }
+        .service-category li:before {
+            content: '✓';
+            color: #FFD700;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            transition: all 0.3s ease;
+        }
+        .service-category li:hover:before {
+            transform: scale(1.2) rotate(10deg);
+            color: #FF6B35;
+        }
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            text-align: center;
+        }
+        .contact-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        .contact-icon {
+            font-size: 3rem;
+            color: #FFD700;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .contact-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+        }
+        .contact-item p {
+            color: #FFFFFF;
+            line-height: 1.6;
+            margin: 0.5rem 0;
+        }
+        .contact-item ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+        }
+        .contact-item li {
+            color: #FFFFFF;
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .contact-item li:before {
+            content: '•';
+            color: #FFD700;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        @media (max-width: 1024px) and (min-width: 769px) {
+            /* Tablet and iPad styles */
+            header h1 {
+                font-size: 2.5rem;
+            }
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+            .products {
+                gap: 2rem;
+            }
+            .product {
+                flex: 0 0 280px;
+                min-width: 280px;
+            }
+            .search-input {
+                width: 250px;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav li {
+                margin: 0.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Mobile styles */
+            header h1 {
+                font-size: 2rem;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .products {
+                gap: 1rem;
+                padding: 1rem 0.5rem;
+            }
+            .product {
+                flex: 0 0 250px;
+                min-width: 250px;
+                padding: 0.5rem;
+            }
+            .search-input {
+                width: 200px;
+            }
+            .search-btn {
+                width: 45px;
+                height: 45px;
+            }
+            nav ul {
+                flex-direction: column;
+            }
+            nav li {
+                margin: 0.5rem 0;
+            }
+            .btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            .cart {
+                width: 55px;
+                height: 55px;
+                right: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="hamburger" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <div class="menu-dots" onclick="toggleSidePanel()">
+            <i class="fas fa-ellipsis-v"></i>
+        </div>
+        <h1><i class="fas fa-mobile-alt"></i> JR's SHOP</h1>
+        <p>Produits Apple Premium - Qualité & Innovation</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#home"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="products.html"><i class="fas fa-box"></i> Produits</a></li>
+            <li><a href="#about"><i class="fas fa-info-circle"></i> À propos</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li><a href="Sponsor.html"><i class="fas fa-handshake"></i> Sponsors</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hamburger" onclick="toggleMenu()">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <h2><i class="fas fa-star"></i> Découvrez l'Innovation Apple</h2>
+                <p>Collection exclusive de produits Apple reconditionnés avec garantie. Qualité premium, prix compétitifs, et service client exceptionnel. Transformez votre quotidien avec la technologie de pointe.</p>
+                <div class="hero-buttons">
+                    <button class="btn" onclick="window.location.href='products.html'"><i class="fas fa-eye"></i> Voir les Produits</button>
+                    <button class="btn secondary" onclick="window.location.href='special-offers.html'"><i class="fas fa-gift"></i> Offres Spéciales</button>
+                    <button class="btn" onclick="window.location.href='register.html'"><i class="fas fa-user-plus"></i> Créer un compte</button>
+                    <button class="btn" onclick="window.open('https://www.instagram.com/jr.s_shop', '_blank')"><i class="fab fa-instagram"></i> Nous voir sur les réseaux</button>
+                </div>
+                <div class="search-container">
+                    <div class="search-input-container">
+                        <input type="text" id="search-input" placeholder="Rechercher un produit..." class="search-input">
+                        <button class="search-btn" onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div id="suggestions" class="suggestions">
+                        <h4>Produits similaires :</h4>
+                        <ul id="suggestions-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="features" class="features">
+            <h2>Pourquoi Choisir JR's SHOP ?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Garantie</h3>
+                    <p>Tous nos produits sont garantis et testés.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-truck"></i>
+                    <h3>Livraison Rapide</h3>
+                    <p>Livraison express dans toute la région.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-headset"></i>
+                    <h3>Support 24/7</h3>
+                    <p>Notre équipe est là pour vous aider.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-star"></i>
+                    <h3>Qualité Premium</h3>
+                    <p>Produits Apple reconditionnés de haute qualité.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Showcase Section -->
+        <section class="products-showcase">
+            <h2><i class="fas fa-mobile-alt"></i> Nos Produits Phares</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=400&fit=crop&auto=format&q=80" alt="iPhone 15 Pro">
+                    <p>Le dernier modèle avec puce A17 Pro</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=400&h=400&fit=crop&auto=format&q=80" alt="iPhone 15">
+                    <p>Design élégant avec Dynamic Island</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c9f188?w=400&h=400&fit=crop&auto=format&q=80" alt="AirPods Pro">
+                    <p>Audio spatial avec suppression du bruit</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=400&fit=crop&auto=format&q=80" alt="MacBook Pro">
+                    <p>Puissance ultime avec puce M2 Pro</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1589492477829-5e65395b66cc?w=400&h=400&fit=crop&auto=format&q=80" alt="iPad Pro">
+                    <p>Écran Liquid Retina XDR révolutionnaire</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop&auto=format&q=80" alt="AirPods Max">
+                    <p>Casque circum-auriculaire premium</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=400&h=400&fit=crop&auto=format&q=80" alt="Apple Watch">
+                    <p>Santé et fitness avancées</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=400&fit=crop&auto=format&q=80" alt="Mac Mini">
+                    <p>Puissance compacte pour tous vos besoins</p>
+                </div>
+            </div>
+            <div class="view-all-container">
+                <button class="btn primary" onclick="window.location.href='products.html'"><i class="fas fa-eye"></i> Voir Tous les Produits</button>
+            </div>
+        </section>
+
+        <section id="buy-sell-options" class="buy-sell-options">
+            <h2>Options Achat & Vente</h2>
+            <div class="options-grid">
+                <div class="option-card">
+                    <i class="fas fa-shopping-cart option-icon"></i>
+                    <h3>Acheter des Produits</h3>
+                    <p>Découvrez notre sélection de produits Apple reconditionnés de qualité premium. Tous nos articles sont testés et garantis.</p>
+                    <button class="btn" onclick="window.location.href='products.html'"><i class="fas fa-eye"></i> Voir les Produits</button>
+                </div>
+                <div class="option-card">
+                    <i class="fas fa-dollar-sign option-icon"></i>
+                    <h3>Vendre vos Produits</h3>
+                    <p>Vous souhaitez vendre votre iPhone ou vos AirPods ? Nous proposons des prix compétitifs pour vos appareils Apple.</p>
+                    <button class="btn" onclick="window.location.href='mailto:contact@jrshop.com'"><i class="fas fa-envelope"></i> Nous Contacter</button>
+                </div>
+            </div>
+        </section>
+        <section id="about">
+            <h2>À propos</h2>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/store-hero-ipad-pro-202405?wid=2000&hei=1100&fmt=jpeg&qlt=95&.v=1716868252474" alt="JR's SHOP Team" style="max-width: 100%; height: 300px; object-fit: cover; border-radius: 15px; box-shadow: 0 8px 32px rgba(0,0,0,0.1);">
+            </div>
+            <p>Nous sommes une entreprise dédiée à la vente de produits de qualité.</p>
+        </section>
+        <section id="contact">
+            <h2>Contact & Informations</h2>
+            <div class="contact-info-grid">
+                <div class="contact-item">
+                    <i class="fas fa-phone contact-icon"></i>
+                    <h3>Nos Numéros de Téléphone</h3>
+                    <p>+243 833 572 009</p>
+                    <p>+243 999 997 748</p>
+                    <p>+243 998 483 932</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                    <h3>Notre Adresse</h3>
+                    <p>Kinshasa, République Démocratique du Congo</p>
+                    <p>Disponible pour livraison dans toute la région</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope contact-icon"></i>
+                    <h3>Email de Contact</h3>
+                    <p>contact@jrshop.com</p>
+                    <p>Réponse sous 24h</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-lightbulb contact-icon"></i>
+                    <h3>Conseils d'Achat</h3>
+                    <ul>
+                        <li>Vérifiez toujours l'état de la batterie</li>
+                        <li>Testez les fonctions principales avant achat</li>
+                        <li>Comparez les prix et les garanties</li>
+                        <li>Préférez les vendeurs avec bonne réputation</li>
+                    </ul>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-file-contract contact-icon"></i>
+                    <h3>Politique d'Utilisation</h3>
+                    <ul>
+                        <li>Tous les produits sont testés et garantis</li>
+                        <li>Retour possible sous 7 jours</li>
+                        <li>Paiement sécurisé et confidentiel</li>
+                        <li>Respect de la vie privée des clients</li>
+                        <li>Service après-vente disponible</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    <div class="cart" onclick="window.location.href='profile.html'">
+        <i class="fas fa-user"></i>
+    </div>
+
+    <!-- Chat Button -->
+    <button class="chat-btn" onclick="toggleChat()">
+        <i class="fas fa-comments"></i>
+        <div class="chat-notification" id="chat-notification"></div>
+    </button>
+
+    <!-- WhatsApp Buttons -->
+    <a href="https://wa.me/243999997748" target="_blank" class="whatsapp-btn whatsapp-btn-1">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="https://wa.me/243846422945" target="_blank" class="whatsapp-btn whatsapp-btn-2">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Chat Modal -->
+    <div class="chat-modal" id="chat-modal">
+        <div class="chat-header">
+            <div class="chat-online-status">
+                <div class="chat-online-dot"></div>
+                <span>Support en ligne</span>
+            </div>
+            <span class="chat-close" onclick="closeChat()">&times;</span>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="chat-message seller">
+                Bonjour ! Comment puis-je vous aider aujourd'hui ?
+            </div>
+        </div>
+        <div class="chat-typing" id="chat-typing">
+            Le vendeur tape...
+        </div>
+        <div class="chat-input-area">
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Tapez votre message..." onkeypress="handleChatKeyPress(event)">
+                <button class="chat-send-btn" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Side Panel -->
+    <div class="side-panel" id="sidePanel">
+        <div class="close-panel" onclick="closeSidePanel()">
+            <i class="fas fa-times"></i>
+        </div>
+        <div class="side-panel-header">
+            <h3>Menu Options</h3>
+        </div>
+        <div class="side-panel-content">
+            <div class="panel-option" onclick="showPanelSection('message')">
+                <i class="fas fa-envelope"></i>
+                <h4>Message</h4>
+                <p>Contactez-nous pour toute question</p>
+            </div>
+            <div class="panel-option" onclick="showPanelSection('payment')">
+                <i class="fas fa-credit-card"></i>
+                <h4>Mode de Paiement</h4>
+                <p>Options de paiement disponibles</p>
+            </div>
+            <div class="panel-option" onclick="showPanelSection('policy')">
+                <i class="fas fa-file-contract"></i>
+                <h4>Politique et Conditions</h4>
+                <p>Nos politiques et conditions d'utilisation</p>
+            </div>
+        </div>
+
+        <!-- Panel Sections -->
+        <div class="panel-section" id="messageSection">
+            <h3>Nous Contacter</h3>
+            <p>Vous pouvez nous contacter via :</p>
+            <ul>
+                <li>Email: contact@jrshop.com</li>
+                <li>Téléphone: +243 833 572 009</li>
+                <li>WhatsApp: +243 999 997 748</li>
+            </ul>
+            <p>Nous répondons sous 24h !</p>
+            <button class="back-btn" onclick="backToMenu()">Retour au Menu</button>
+        </div>
+
+        <div class="panel-section" id="paymentSection">
+            <h3>Mode de Paiement</h3>
+            <p>Nous acceptons les paiements suivants :</p>
+            <ul>
+                <li>Carte bancaire (Visa, Mastercard)</li>
+                <li>Mobile Money (Orange Money, Airtel Money)</li>
+                <li>Virement bancaire</li>
+                <li>Espèces à la livraison</li>
+                <li>Flutterwave (toutes options)</li>
+            </ul>
+            <p>Tous les paiements sont sécurisés.</p>
+            <button class="back-btn" onclick="backToMenu()">Retour au Menu</button>
+        </div>
+
+        <div class="panel-section" id="policySection">
+            <h3>Politique et Conditions</h3>
+            <p>Nos engagements :</p>
+            <ul>
+                <li>Produits testés et garantis</li>
+                <li>Retour sous 7 jours</li>
+                <li>Paiement 100% sécurisé</li>
+                <li>Livraison dans toute la région</li>
+                <li>Support client 24/7</li>
+            </ul>
+            <p>Respect de votre vie privée.</p>
+            <button class="back-btn" onclick="backToMenu()">Retour au Menu</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 JR's SHOP. Tous droits réservés.</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        let cartCount = 0;
+
+        // List of all product names for suggestions
+        const productNames = [
+            'iPhone 15 Pro',
+            'iPhone 15',
+            'iPhone 14',
+            'iPhone 13',
+            'AirPods Pro (2nd Gen)',
+            'AirPods (3rd Gen)',
+            'AirPods Max'
+        ];
+
+
+
+        function showCart() {
+            window.location.href = 'cart.html';
+        }
+
+        function scrollToProducts() {
+            const productsSection = document.querySelector('.products-showcase');
+            if (productsSection) {
+                productsSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+
+
+
+
+        function searchProducts() {
+            const searchTerm = document.getElementById('search-input').value.trim();
+            if (searchTerm === '') {
+                return;
+            }
+            // Redirect to products page with search term
+            window.location.href = 'products.html?search=' + encodeURIComponent(searchTerm);
+        }
+
+        // Function to show suggestions
+        function showSuggestions() {
+            const input = document.getElementById('search-input');
+            const suggestionsList = document.getElementById('suggestions-list');
+            const suggestionsDiv = document.getElementById('suggestions');
+            const query = input.value.toLowerCase();
+
+            suggestionsList.innerHTML = '';
+
+            if (query.length === 0) {
+                suggestionsDiv.style.display = 'none';
+                return;
+            }
+
+            const filteredProducts = productNames.filter(product =>
+                product.toLowerCase().includes(query)
+            );
+
+            if (filteredProducts.length > 0) {
+                filteredProducts.forEach(product => {
+                    const li = document.createElement('li');
+                    li.textContent = product;
+                    li.onclick = function() {
+                        input.value = product;
+                        suggestionsDiv.style.display = 'none';
+                        searchProducts();
+                    };
+                    suggestionsList.appendChild(li);
+                });
+                suggestionsDiv.style.display = 'block';
+            } else {
+                suggestionsDiv.style.display = 'none';
+            }
+        }
+
+        // Show suggestions as user types
+        document.getElementById('search-input').addEventListener('input', function() {
+            showSuggestions();
+        });
+
+        // Perform search on button click or Enter
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchProducts();
+            }
+        });
+
+        // Allow search on Enter key press (backup)
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchProducts();
+            }
+        });
+
+        // Touch/swipe navigation for products
+        document.addEventListener('DOMContentLoaded', function() {
+            const productContainers = document.querySelectorAll('.products');
+
+            productContainers.forEach(container => {
+                let isDown = false;
+                let startX;
+                let scrollLeft;
+
+                container.addEventListener('mousedown', (e) => {
+                    isDown = true;
+                    container.classList.add('active');
+                    startX = e.pageX - container.offsetLeft;
+                    scrollLeft = container.scrollLeft;
+                });
+
+                container.addEventListener('mouseleave', () => {
+                    isDown = false;
+                    container.classList.remove('active');
+                });
+
+                container.addEventListener('mouseup', () => {
+                    isDown = false;
+                    container.classList.remove('active');
+                });
+
+                container.addEventListener('mousemove', (e) => {
+                    if (!isDown) return;
+                    e.preventDefault();
+                    const x = e.pageX - container.offsetLeft;
+                    const walk = (x - startX) * 2; // Scroll speed multiplier
+                    container.scrollLeft = scrollLeft - walk;
+                });
+
+                // Touch events for mobile
+                let touchStartX = 0;
+                let touchStartY = 0;
+
+                container.addEventListener('touchstart', (e) => {
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                });
+
+                container.addEventListener('touchmove', (e) => {
+                    if (!touchStartX || !touchStartY) return;
+
+                    const touchEndX = e.touches[0].clientX;
+                    const touchEndY = e.touches[0].clientY;
+                    const diffX = touchStartX - touchEndX;
+                    const diffY = touchStartY - touchEndY;
+
+                    // Only scroll horizontally if horizontal movement is greater than vertical
+                    if (Math.abs(diffX) > Math.abs(diffY)) {
+                        e.preventDefault();
+                        container.scrollLeft += diffX;
+                    }
+
+                    touchStartX = touchEndX;
+                    touchStartY = touchEndY;
+                });
+
+                container.addEventListener('touchend', () => {
+                    touchStartX = 0;
+                    touchStartY = 0;
+                });
+            });
+        });
+
+        // Side Panel Functions
+        function toggleSidePanel() {
+            const panel = document.getElementById('sidePanel');
+            panel.classList.toggle('active');
+        }
+
+        function closeSidePanel() {
+            const panel = document.getElementById('sidePanel');
+            panel.classList.remove('active');
+        }
+
+        function showPanelSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.panel-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(section + 'Section').classList.add('active');
+        }
+
+        function backToMenu() {
+            // Hide all sections and show menu
+            document.querySelectorAll('.panel-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+        }
+
+        // Hamburger menu toggle
+        function toggleMenu() {
+            const mobileMenu = document.querySelector('.mobile-menu');
+            if (mobileMenu) {
+                mobileMenu.classList.toggle('active');
+            }
+        }
+
+        // Close panel when clicking outside (on mobile)
+        document.addEventListener('click', function(e) {
+            const panel = document.getElementById('sidePanel');
+            const menuDots = document.querySelector('.menu-dots');
+
+            if (!panel.contains(e.target) && !menuDots.contains(e.target) && panel.classList.contains('active')) {
+                closeSidePanel();
+            }
+        });
+
+        // Billboard Slideshow Functions
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.billboard-slide');
+        const indicators = document.querySelectorAll('.indicator');
+
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach(slide => slide.style.display = 'none');
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+
+            // Show current slide
+            slides[index].style.display = 'flex';
+            indicators[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            showSlide(currentSlide);
+        }
+
+        // Auto slide every 4 seconds
+        setInterval(nextSlide, 4000);
+
+        // Initialize first slide
+        document.addEventListener('DOMContentLoaded', function() {
+            showSlide(currentSlide);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+CTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JR's SHOP - Paiement</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #FFFFFF;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: twinkle 3s infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+            z-index: 1;
+            position: relative;
+        }
+        header p {
+            font-size: 1.2rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            z-index: 1;
+            position: relative;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        nav {
+            background: rgba(0,0,0,0.9);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav li {
+            margin: 0 1rem;
+        }
+        nav a {
+            color: #FFD700;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        nav a:hover {
+            color: #FFFFFF;
+            background: rgba(255,215,0,0.2);
+            transform: translateY(-2px);
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .payment-summary {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 242, 254, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.2);
+        }
+        .payment-summary h2 {
+            color: #00f2fe;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .cart-items-summary {
+            margin-bottom: 1.5rem;
+        }
+        .cart-item-summary {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0, 242, 254, 0.3);
+        }
+        .cart-item-summary:last-child {
+            border-bottom: none;
+        }
+        .cart-item-name {
+            color: #FFFFFF;
+        }
+        .cart-item-price {
+            color: #4facfe;
+            font-weight: bold;
+        }
+        .total-amount {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #00f2fe;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.1) 0%, rgba(79, 172, 254, 0.1) 100%);
+            border-radius: 10px;
+            border: 2px solid rgba(0, 242, 254, 0.3);
+        }
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .payment-option {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 242, 254, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        .payment-option:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 20px 40px rgba(0, 242, 254, 0.3), 0 0 30px rgba(0, 242, 254, 0.2), 0 0 50px rgba(0, 242, 254, 0.3);
+            border-color: rgba(0, 242, 254, 0.5);
+        }
+        .payment-option i {
+            font-size: 3rem;
+            color: #00f2fe;
+            margin-bottom: 1rem;
+        }
+        .payment-option h3 {
+            color: #00f2fe;
+            margin-bottom: 1rem;
+        }
+        .payment-details {
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+        }
+        .phone-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #4facfe;
+            margin-bottom: 0.5rem;
+        }
+        .amount {
+            font-size: 1.1rem;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+        }
+        .instructions {
+            font-size: 0.9rem;
+            color: #CCCCCC;
+            line-height: 1.5;
+        }
+        .btn {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #000000;
+            border: 2px solid #00f2fe;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: bold;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            margin-top: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .btn:hover::before {
+            left: 100%;
+        }
+        .btn:hover {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 242, 254, 0.5);
+            border-color: #4facfe;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        footer {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #FFD700;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            position: relative;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FFD700, #FF6B35, #F7931E);
+        }
+        .social-links {
+            margin-top: 1rem;
+        }
+        .social-links a {
+            color: #FFD700;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: all 0.3s;
+        }
+        .social-links a:hover {
+            color: #FFFFFF;
+            transform: scale(1.2);
+        }
+        /* Confirm Payment Modal */
+        .confirm-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        .confirm-modal.active {
+            display: flex;
+        }
+        .confirm-modal-content {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 2px solid #FFD700;
+            text-align: center;
+        }
+        .confirm-modal-content h3 {
+            color: #FFD700;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        .confirm-modal-content p {
+            color: #FFFFFF;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .file-upload {
+            margin-bottom: 1.5rem;
+        }
+        .file-upload label {
+            display: block;
+            background: rgba(255,215,0,0.1);
+            border: 2px dashed #FFD700;
+            border-radius: 10px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #FFD700;
+        }
+        .file-upload label:hover {
+            background: rgba(255,215,0,0.2);
+            border-color: #D4AF37;
+        }
+        .file-upload input[type="file"] {
+            display: none;
+        }
+        .file-upload .file-name {
+            margin-top: 0.5rem;
+            color: #FFFFFF;
+            font-size: 0.9rem;
+        }
+        .confirm-modal .btn {
+            margin: 0.5rem;
+        }
+        /* Success Modal */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 4000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+        .success-modal.active {
+            display: flex;
+        }
+        .success-modal-content {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 2px solid #FFFFFF;
+            text-align: center;
+            animation: successPulse 0.6s ease-out;
+        }
+        @keyframes successPulse {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .success-modal-content i {
+            font-size: 4rem;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+        }
+        .success-modal-content h3 {
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        .success-modal-content p {
+            color: #FFFFFF;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-credit-card"></i> JR's SHOP</h1>
+        <p>Paiement Sécurisé - Produits Apple Premium</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="products.html"><i class="fas fa-box"></i> Produits</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <div class="back-btn">
+            <button class="btn" onclick="window.location.href='products.html'"><i class="fas fa-arrow-left"></i> Retour aux Produits</button>
+        </div>
+        <div class="payment-summary">
+            <h2><i class="fas fa-shopping-cart"></i> Récapitulatif de Commande</h2>
+            <div class="cart-items-summary" id="cart-items-summary">
+                <!-- Cart items will be populated here -->
+            </div>
+            <div class="total-amount" id="total-amount">
+                Total: $0
+            </div>
+        </div>
+        <div class="payment-options">
+            <div class="payment-option">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>M-Pesa</h3>
+                <div class="payment-details">
+                    <div class="phone-number">+243 833 572 009</div>
+                    <div class="amount" id="mpesa-amount">Montant: $0</div>
+                    <div class="instructions">
+                        1. Ouvrez l'application M-Pesa<br>
+                        2. Sélectionnez "Envoyer de l'argent"<br>
+                        3. Entrez le numéro ci-dessus<br>
+                        4. Entrez le montant exact<br>
+                        5. Confirmez le paiement<br>
+                        6. Envoyez-nous la confirmation par WhatsApp
+                    </div>
+                </div>
+                <button class="btn" onclick="copyToClipboard('+243 833 572 009')"><i class="fas fa-copy"></i> Copier le Numéro</button>
+            </div>
+            <div class="payment-option">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Orange Money</h3>
+                <div class="payment-details">
+                    <div class="phone-number">+243 999 997 748</div>
+                    <div class="amount" id="orange-amount">Montant: $0</div>
+                    <div class="instructions">
+                        1. Ouvrez l'application Orange Money<br>
+                        2. Sélectionnez "Envoyer de l'argent"<br>
+                        3. Entrez le numéro ci-dessus<br>
+                        4. Entrez le montant exact<br>
+                        5. Confirmez le paiement<br>
+                        6. Envoyez-nous la confirmation par WhatsApp
+                    </div>
+                </div>
+                <button class="btn" onclick="copyToClipboard('+243 999 997 748')"><i class="fas fa-copy"></i> Copier le Numéro</button>
+            </div>
+            <div class="payment-option">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Airtel Money</h3>
+                <div class="payment-details">
+                    <div class="phone-number">+243 998 483 932</div>
+                    <div class="amount" id="airtel-amount">Montant: $0</div>
+                    <div class="instructions">
+                        1. Ouvrez l'application Airtel Money<br>
+                        2. Sélectionnez "Envoyer de l'argent"<br>
+                        3. Entrez le numéro ci-dessus<br>
+                        4. Entrez le montant exact<br>
+                        5. Confirmez le paiement<br>
+                        6. Envoyez-nous la confirmation par WhatsApp
+                    </div>
+                </div>
+                <button class="btn" onclick="copyToClipboard('+243 998 483 932')"><i class="fas fa-copy"></i> Copier le Numéro</button>
+            </div>
+        </div>
+        <div class="confirm-payment-section" style="text-align: center; margin-top: 2rem;">
+            <button class="btn" onclick="showConfirmModal()" style="font-size: 1.2rem; padding: 1rem 2rem;"><i class="fas fa-check"></i> Confirmer le Paiement</button>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 JR's SHOP. Tous droits réservés.</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Load cart data from localStorage or URL parameters
+        let cart = [];
+        let total = 0;
+
+        function loadCartData() {
+            // Try to get cart data from localStorage or URL
+            const cartData = localStorage.getItem('jrshop_cart');
+            if (cartData) {
+                cart = JSON.parse(cartData);
+            } else {
+                // Fallback: get from URL parameters (if passed)
+                const urlParams = new URLSearchParams(window.location.search);
+                const cartParam = urlParams.get('cart');
+                if (cartParam) {
+                    cart = JSON.parse(decodeURIComponent(cartParam));
+                }
+            }
+
+            displayCartSummary();
+        }
+
+        function displayCartSummary() {
+            const cartItemsSummary = document.getElementById('cart-items-summary');
+            const totalAmount = document.getElementById('total-amount');
+            const mpesaAmount = document.getElementById('mpesa-amount');
+            const orangeAmount = document.getElementById('orange-amount');
+            const airtelAmount = document.getElementById('airtel-amount');
+
+            cartItemsSummary.innerHTML = '';
+            total = 0;
+
+            cart.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item-summary';
+                const itemTotal = item.price * item.quantity;
+                itemDiv.innerHTML = `
+                    <span class="cart-item-name">${item.product} (x${item.quantity})</span>
+                    <span class="cart-item-price">$${itemTotal}</span>
+                `;
+                cartItemsSummary.appendChild(itemDiv);
+                total += itemTotal;
+            });
+
+            totalAmount.textContent = `Total: $${total}`;
+            mpesaAmount.textContent = `Montant: $${total}`;
+            orangeAmount.textContent = `Montant: $${total}`;
+            airtelAmount.textContent = `Montant: $${total}`;
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Numéro copié dans le presse-papiers!');
+            }).catch(err => {
+                console.error('Erreur lors de la copie: ', err);
+            });
+        }
+
+        // Load cart data on page load
+        document.addEventListener('DOMContentLoaded', loadCartData);
+
+        // Confirm Payment Modal Functions
+        function showConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('active');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.remove('active');
+            // Reset file input
+            document.getElementById('payment-proof').value = '';
+            document.getElementById('file-name').textContent = 'Aucun fichier sélectionné';
+        }
+
+        // Handle file selection
+        document.getElementById('payment-proof').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('file-name').textContent = file.name;
+            } else {
+                document.getElementById('file-name').textContent = 'Aucun fichier sélectionné';
+            }
+        });
+
+        function submitPaymentConfirmation() {
+            const fileInput = document.getElementById('payment-proof');
+            if (!fileInput.files[0]) {
+                alert('Veuillez sélectionner un fichier de preuve de paiement.');
+                return;
+            }
+
+            // Here you would typically send the file to your server
+            // For now, we'll simulate success
+            closeConfirmModal();
+            showSuccessModal();
+        }
+
+        function showSuccessModal() {
+            document.getElementById('success-modal').classList.add('active');
+        }
+
+        function returnToHome() {
+            // Clear cart data
+            localStorage.removeItem('jrshop_cart');
+            // Redirect to home
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
+        // Load cart data on page load
+        document.addEventListener('DOMContentLoaded', loadCartData);
+    </script>
+</body>
+</html>

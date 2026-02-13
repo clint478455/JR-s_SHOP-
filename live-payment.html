@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JR's SHOP - Paiement en Live</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: #FFFFFF;
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(135deg, #FFD700 0%, #000000 100%);
+            color: #FFD700;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        header h1 {
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        header p {
+            font-size: 1.2rem;
+        }
+        nav {
+            background: #000000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+        nav a {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #FFFFFF;
+        }
+        .cart-icon {
+            position: relative;
+            background: #FFD700;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .cart-icon:hover {
+            transform: scale(1.1);
+            transition: transform 0.2s;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #000000;
+            color: #FFD700;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            border: 1px solid #FFD700;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .form-card {
+            background: linear-gradient(135deg, #FFD700 0%, #000000 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+        .form-card h2 {
+            color: #FFD700;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            color: #FFD700;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #FFD700;
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: #000000;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #FFFFFF;
+        }
+        .form-group input::placeholder {
+            color: #666;
+        }
+        .btn {
+            background: #FFD700;
+            color: #000000;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        .btn:hover {
+            background: #FFFFFF;
+        }
+        .back-btn {
+            background: #000000;
+            color: #FFD700;
+            border: 2px solid #FFD700;
+            margin-top: 1rem;
+        }
+        .back-btn:hover {
+            background: #FFD700;
+            color: #000000;
+        }
+        .cart-summary {
+            background: #000000;
+            border: 1px solid #FFD700;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+        .cart-summary h3 {
+            color: #FFD700;
+            margin-bottom: 1rem;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #FFD700;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .cart-item-name {
+            color: #FFD700;
+            font-weight: bold;
+        }
+        .cart-item-details {
+            color: #FFFFFF;
+        }
+        .cart-total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .success-message {
+            display: none;
+            background: #FFD700;
+            color: #000000;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>JR's SHOP</h1>
+        <p>Paiement en Live - Rencontre Personnelle</p>
+    </header>
+    <nav>
+        <div class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="products.html">Produits</a>
+            <a href="contact.html">Contact</a>
+            <a href="Sponsor.html">Sponsors</a>
+        </div>
+        <div class="cart-icon" onclick="window.location.href='products.html'">
+            <i class="fas fa-shopping-cart" style="color: #000000; font-size: 1.5rem;"></i>
+            <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="form-card">
+            <h2><i class="fas fa-handshake" style="margin-right: 0.5rem;"></i>Paiement en Live</h2>
+
+            <div class="cart-summary" id="cart-summary">
+                <h3>Vos Articles</h3>
+                <div id="cart-items-summary"></div>
+                <div class="cart-total" id="cart-total-summary">Total: $0</div>
+            </div>
+
+            <form id="live-payment-form">
+                <div class="form-group">
+                    <label for="customer-name"><i class="fas fa-user" style="margin-right: 0.5rem;"></i>Nom du Client</label>
+                    <input type="text" id="customer-name" name="customer-name" placeholder="Votre nom complet" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="country"><i class="fas fa-globe" style="margin-right: 0.5rem;"></i>Pays</label>
+                    <select id="country" name="country" required>
+                        <option value="">Sélectionnez un pays</option>
+                        <option value="RDC">RDC</option>
+                        <option value="Zambie">Zambie</option>
+                        <option value="Angola">Angola</option>
+                        <option value="France">France</option>
+                        <option value="USA">USA</option>
+                        <option value="Rwanda">Rwanda</option>
+                        <option value="Afrique du Sud">Afrique du Sud</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-phone"><i class="fas fa-phone" style="margin-right: 0.5rem;"></i>Numéro de Téléphone</label>
+                    <input type="tel" id="customer-phone" name="customer-phone" placeholder="Votre numéro de téléphone" oninput="this.value = this.value.replace(/[^0-9+]/g, '');" required>
+                    <div id="phone-error" style="color: #FF6B35; font-size: 0.9rem; margin-top: 0.5rem; display: none;">Le numéro de téléphone doit contenir l'indicatif pays suivi du nombre exact de chiffres.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="meeting-location"><i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i>Lieu de Rencontre</label>
+                    <input type="text" id="meeting-location" name="meeting-location" placeholder="Ex: Centre-ville, Café Central, etc." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="meeting-date"><i class="fas fa-calendar-alt" style="margin-right: 0.5rem;"></i>Date de Rencontre</label>
+                    <input type="date" id="meeting-date" name="meeting-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="meeting-time"><i class="fas fa-clock" style="margin-right: 0.5rem;"></i>Heure de Rencontre</label>
+                    <select id="meeting-time" name="meeting-time" required>
+                        <option value="">Sélectionnez une heure</option>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="17:00">17:00</option>
+                        <option value="18:00">18:00</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Confirmer le Rendez-vous</button>
+                <button type="button" class="btn back-btn" onclick="window.location.href='products.html'">Retour au Panier</button>
+            </form>
+
+            <div class="success-message" id="success-message">
+                <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                <h3>Rendez-vous Confirmé !</h3>
+                <p>Un représentant vous contactera bientôt pour confirmer les détails.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Country codes and phone number requirements
+        const countryCodes = {
+            'RDC': '+243',
+            'Zambie': '+260',
+            'Angola': '+244',
+            'France': '+33',
+            'USA': '+1',
+            'Rwanda': '+250',
+            'Afrique du Sud': '+27'
+        };
+
+        const phoneRequirements = {
+            'RDC': [9, 10], // 9 or 10 digits
+            'Zambie': 9,
+            'Angola': 9,
+            'France': 9,
+            'USA': 10,
+            'Rwanda': 9,
+            'Afrique du Sud': 9
+        };
+
+        // Load cart data
+        function loadCartSummary() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItemsSummary = document.getElementById('cart-items-summary');
+            const cartTotalSummary = document.getElementById('cart-total-summary');
+            const cartCount = document.getElementById('cart-count');
+
+            cartItemsSummary.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItemsSummary.innerHTML = '<p style="color: #FFD700; text-align: center;">Aucun article dans le panier</p>';
+                cartCount.textContent = '0';
+                return;
+            }
+
+            cart.forEach((item) => {
+                const quantity = item.quantity || 1;
+                const itemTotal = item.price * quantity;
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <span class="cart-item-name">${item.name}</span>
+                    <span class="cart-item-details">Quantité: ${quantity} - $${itemTotal}</span>
+                `;
+                cartItemsSummary.appendChild(itemDiv);
+                total += itemTotal;
+            });
+
+            cartTotalSummary.textContent = `Total: $${total}`;
+            cartCount.textContent = cart.length;
+        }
+
+        // Set minimum date to today
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('meeting-date').setAttribute('min', today);
+        }
+
+        // Validate phone number
+        function validatePhoneNumber() {
+            const country = document.getElementById('country').value;
+            const phoneInput = document.getElementById('customer-phone');
+            const phoneError = document.getElementById('phone-error');
+            const phoneDisplay = document.getElementById('phone-display');
+            const phoneValue = phoneInput.value;
+
+            if (!country) {
+                phoneError.textContent = 'Veuillez sélectionner un pays d\'abord.';
+                phoneError.style.display = 'block';
+                phoneDisplay.textContent = '';
+                return false;
+            }
+
+            const code = countryCodes[country];
+            const requiredDigits = phoneRequirements[country];
+            const numberPart = phoneValue.replace(code, '').replace(/^\s+|\s+$/g, ''); // Remove code and trim
+
+            if (!phoneValue.startsWith(code)) {
+                phoneError.textContent = `Le numéro doit commencer par ${code}.`;
+                phoneError.style.display = 'block';
+                phoneDisplay.textContent = '';
+                return false;
+            }
+
+            const isValidLength = Array.isArray(requiredDigits) ? requiredDigits.includes(numberPart.length) : numberPart.length === requiredDigits;
+
+            if (!isValidLength) {
+                const digitText = Array.isArray(requiredDigits) ? `${requiredDigits.join(' ou ')}` : requiredDigits;
+                phoneError.textContent = `Le numéro de téléphone pour ${country} doit contenir ${code} suivi de ${digitText} chiffres.`;
+                phoneError.style.display = 'block';
+                phoneDisplay.textContent = '';
+                return false;
+            }
+
+            // Special rule for RDC: first digit after code cannot be 0
+            if (country === 'RDC' && numberPart.startsWith('0')) {
+                phoneError.textContent = `Pour la RDC, le numéro de téléphone ne peut pas commencer par 0 après l'indicatif ${code}.`;
+                phoneError.style.display = 'block';
+                phoneDisplay.textContent = '';
+                return false;
+            }
+
+            phoneError.style.display = 'none';
+            phoneDisplay.textContent = `${code} ${numberPart}`;
+            return true;
+        }
+
+        // Prevent user from deleting the country code
+        document.getElementById('customer-phone').addEventListener('input', function() {
+            const country = document.getElementById('country').value;
+            if (country) {
+                const code = countryCodes[country];
+                if (!this.value.startsWith(code)) {
+                    this.value = code;
+                }
+            }
+        });
+
+        // Update phone placeholder based on country
+        document.getElementById('country').addEventListener('change', function() {
+            const country = this.value;
+            const phoneInput = document.getElementById('customer-phone');
+            const phoneError = document.getElementById('phone-error');
+            const phoneDisplay = document.getElementById('phone-display');
+
+            if (country) {
+                const requiredDigits = phoneRequirements[country];
+                const digitText = Array.isArray(requiredDigits) ? `${requiredDigits.join(' ou ')}` : requiredDigits;
+                phoneInput.placeholder = `Votre numéro de téléphone (${digitText} chiffres)`;
+                phoneError.style.display = 'none';
+                phoneDisplay.textContent = '';
+            } else {
+                phoneInput.placeholder = 'Votre numéro de téléphone (chiffres uniquement)';
+                phoneDisplay.textContent = '';
+            }
+        });
+
+        // Validate phone on input
+        document.getElementById('customer-phone').addEventListener('input', validatePhoneNumber);
+
+        // Form submission
+        document.getElementById('live-payment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!validatePhoneNumber()) {
+                return;
+            }
+
+            const formData = {
+                customerName: document.getElementById('customer-name').value,
+                country: document.getElementById('country').value,
+                customerPhone: document.getElementById('customer-phone').value,
+                meetingLocation: document.getElementById('meeting-location').value,
+                meetingDate: document.getElementById('meeting-date').value,
+                meetingTime: document.getElementById('meeting-time').value
+            };
+
+            // Show success message
+            document.getElementById('live-payment-form').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+
+            // Clear cart after successful booking
+            localStorage.removeItem('cart');
+
+            // Log the appointment (in a real app, this would be sent to a server)
+            console.log('Rendez-vous programmé:', formData);
+
+            // Optional: Redirect after a delay
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 5000);
+        });
+
+        // Initialize page
+        loadCartSummary();
+        setMinDate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JR's SHOP - Chat avec le Vendeur</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #FFFFFF;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: twinkle 3s infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+            z-index: 1;
+            position: relative;
+        }
+        header p {
+            font-size: 1.2rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            z-index: 1;
+            position: relative;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        nav {
+            background: rgba(0,0,0,0.9);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav li {
+            margin: 0 1rem;
+        }
+        nav a {
+            color: #FFD700;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        nav a:hover {
+            color: #FFFFFF;
+            background: rgba(255,215,0,0.2);
+            transform: translateY(-2px);
+        }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+        .chat-container {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 2px solid #FFD700;
+        }
+        .chat-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,215,0,0.3);
+            padding-bottom: 1rem;
+        }
+        .chat-header h2 {
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+        .chat-online-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #FFFFFF;
+        }
+        .chat-online-dot {
+            width: 10px;
+            height: 10px;
+            background: #4CAF50;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            border: 1px solid rgba(255,215,0,0.2);
+        }
+        .chat-message {
+            margin-bottom: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 15px;
+            max-width: 70%;
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chat-message.client {
+            background: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+            color: #000000;
+            margin-left: auto;
+            text-align: right;
+        }
+        .chat-message.seller {
+            background: rgba(255,255,255,0.1);
+            color: #FFFFFF;
+            margin-right: auto;
+        }
+        .chat-typing {
+            display: none;
+            color: #FFD700;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        .chat-input-area {
+            border-top: 1px solid rgba(255,215,0,0.3);
+            padding-top: 1.5rem;
+        }
+        .chat-input-container {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 2px solid rgba(255,215,0,0.5);
+            border-radius: 25px;
+            background: rgba(255,255,255,0.1);
+            color: #FFFFFF;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .chat-input:focus {
+            border-color: #FFD700;
+            background: rgba(255,255,255,0.2);
+        }
+        .chat-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        .chat-send-btn {
+            background: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+            color: #000000;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chat-send-btn:hover {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFD700 100%);
+            transform: scale(1.1);
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            background: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+            color: #000000;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFD700 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255,215,0,0.3);
+        }
+        footer {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #FFD700;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            position: relative;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FFD700, #FF6B35, #F7931E);
+        }
+        .social-links {
+            margin-top: 1rem;
+        }
+        .social-links a {
+            color: #FFD700;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: all 0.3s;
+        }
+        .social-links a:hover {
+            color: #FFFFFF;
+            transform: scale(1.2);
+        }
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .chat-container {
+                padding: 1rem;
+            }
+            .chat-messages {
+                height: 300px;
+            }
+            .chat-input-container {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .chat-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-comments"></i> JR's SHOP</h1>
+        <p>Chat avec notre équipe de support</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="products.html"><i class="fas fa-box"></i> Produits</a></li>
+            <li><a href="#about"><i class="fas fa-info-circle"></i> À propos</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li><a href="Sponsor.html"><i class="fas fa-handshake"></i> Sponsors</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <div class="back-btn">
+            <button class="btn" onclick="window.location.href='products.html'"><i class="fas fa-arrow-left"></i> Retour aux Produits</button>
+        </div>
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2><i class="fas fa-comments"></i> Discussion avec le Vendeur</h2>
+                <div class="chat-online-status">
+                    <div class="chat-online-dot"></div>
+                    <span>Vendeur en ligne</span>
+                </div>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="chat-message seller">
+                    Bonjour ! Comment puis-je vous aider avec nos produits Apple ? N'hésitez pas à poser vos questions sur les prix, les spécifications ou toute autre information dont vous avez besoin.
+                </div>
+            </div>
+            <div class="chat-typing" id="chat-typing">
+                Le vendeur tape...
+            </div>
+            <div class="chat-input-area">
+                <div class="chat-input-container">
+                    <input type="text" id="chat-input" class="chat-input" placeholder="Tapez votre message..." onkeypress="handleChatKeyPress(event)">
+                    <button class="chat-send-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 JR's SHOP. Tous droits réservés.</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        let messageCount = 0;
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (message === '') return;
+
+            // Add client message
+            addMessage(message, 'client');
+            input.value = '';
+
+            // Show typing indicator
+            showTyping();
+
+            // Simulate seller response after delay
+            setTimeout(() => {
+                hideTyping();
+                generateSellerResponse(message);
+            }, 1000 + Math.random() * 2000);
+        }
+
+        function addMessage(text, sender) {
+            const messagesDiv = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}`;
+            messageDiv.textContent = text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function showTyping() {
+            document.getElementById('chat-typing').style.display = 'block';
+        }
+
+        function hideTyping() {
+            document.getElementById('chat-typing').style.display = 'none';
+        }
+
+        function generateSellerResponse(clientMessage) {
+            const message = clientMessage.toLowerCase();
+
+            // Check if user is asking about how to use the application
+            if (message.includes('comment') && (message.includes('utiliser') || message.includes('fonctionne') || message.includes('marcher') || message.includes('aide') || message.includes('guide'))) {
+                const helpResponse = `Bien sûr ! Voici un guide complet pour utiliser notre application JR's SHOP :
+
+🛒 **Navigation et Produits :**
+• Utilisez les boutons de catégories (Tous, iPhones, AirPods, Produits Dérivés) pour filtrer les produits
+• Cliquez sur les images des produits pour les agrandir et voir plus de détails
+• Faites défiler horizontalement pour voir tous les produits
+
+🛒 **Gestion du Panier :**
+• Cliquez sur "Ajouter au Panier" pour ajouter un produit
+• Le compteur rouge dans le coin supérieur droit montre le nombre total d'articles
+• Cliquez sur l'icône panier pour voir le contenu de votre panier
+• Dans le panier, utilisez les boutons + et - pour modifier les quantités
+• Cliquez sur la poubelle rouge pour supprimer un article
+• Le total se met à jour automatiquement en temps réel
+
+💳 **Paiement :**
+• Cliquez sur "Payer Maintenant" dans le panier
+• Choisissez entre "Appeler maintenant" pour discuter avec un vendeur ou "Utiliser le chat" pour discuter ici
+• Ou cliquez directement sur "Payer Maintenant" en bas pour procéder au paiement
+• Nous acceptons les cartes de crédit, Mobile Money, et autres méthodes via Flutterwave
+
+📞 **Support :**
+• Utilisez ce chat pour poser vos questions
+• Appelez nos numéros : +243 833 572 009, +243 999 997 748, +243 998 483 932
+• Ou envoyez un message via le formulaire de contact
+
+🔍 **Recherche :**
+• Vous pouvez rechercher des produits spécifiques via l'URL avec ?search=nom_du_produit
+
+N'hésitez pas à me poser des questions spécifiques sur les produits ou fonctionnalités !`;
+                addMessage(helpResponse, 'seller');
+                return;
+            }
+
+            // Product-specific questions
+            if (message.includes('iphone') || message.includes('téléphone')) {
+                addMessage("Nous avons une large gamme d'iPhones, des modèles récents comme l'iPhone 15 Pro jusqu'aux versions plus anciennes. Tous nos iPhones sont garantis et testés. Quel modèle vous intéresse particulièrement ?", 'seller');
+                return;
+            }
+
+            if (message.includes('prix') || message.includes('coût') || message.includes('cher')) {
+                addMessage("Nos prix sont très compétitifs ! Par exemple : iPhone 15 Pro à 790$, iPhone 14 à 440$, AirPods Pro à 249$. Tous nos prix sont en dollars américains. Nous proposons aussi des facilités de paiement.", 'seller');
+                return;
+            }
+
+            if (message.includes('garantie') || message.includes('retour')) {
+                addMessage("Tous nos produits bénéficient d'une garantie complète. Si vous n'êtes pas satisfait, vous pouvez nous contacter pour un retour ou un échange dans les 7 jours suivant la réception.", 'seller');
+                return;
+            }
+
+            if (message.includes('livraison') || message.includes('expédition')) {
+                addMessage("Nous livrons dans toute la RDC. Les délais de livraison varient selon votre localisation. Pour Kinshasa, c'est généralement 1-2 jours ouvrables. Les frais de port sont calculés selon le poids et la destination.", 'seller');
+                return;
+            }
+
+            if (message.includes('paiement') || message.includes('payer')) {
+                addMessage("Nous acceptons plusieurs méthodes de paiement : cartes Visa/Mastercard, Mobile Money (Airtel, Orange, Vodacom), et virement bancaire. Le paiement est sécurisé via Flutterwave.", 'seller');
+                return;
+            }
+
+            // General responses
+            const generalResponses = [
+                "Merci pour votre question ! Je vais vous aider avec ça.",
+                "C'est une excellente question. Nos produits Apple sont de la plus haute qualité.",
+                "Je comprends votre préoccupation. Permettez-moi de vous expliquer.",
+                "Bien sûr ! Voici les détails que vous demandez.",
+                "Nous offrons une garantie complète sur tous nos produits.",
+                "Les prix sont compétitifs et nous proposons des options de paiement flexibles.",
+                "N'hésitez pas à me demander plus d'informations sur nos produits.",
+                "Je suis là pour répondre à toutes vos questions !",
+                "Comment puis-je mieux vous aider ? Avez-vous des questions sur nos produits ou notre service ?"
+            ];
+
+            const randomResponse = generalResponses[Math.floor(Math.random() * generalResponses.length)];
+            addMessage(randomResponse, 'seller');
+        }
+
+        // Auto-scroll to bottom when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const messagesDiv = document.getElementById('chat-messages');
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        });
+    </script>
+</body>
+</html>

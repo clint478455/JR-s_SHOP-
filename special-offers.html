@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JR's SHOP - Offres Spéciales</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: #FFFFFF;
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(135deg, #FFD700 0%, #000000 100%);
+            color: #FFD700;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        header h1 {
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        nav {
+            background: rgba(0,0,0,0.9);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav li {
+            margin: 0 1rem;
+        }
+        nav a {
+            color: #FFD700;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        nav a:hover {
+            color: #FFFFFF;
+            background: rgba(255,215,0,0.2);
+            transform: translateY(-2px);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            color: #000000;
+        }
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.3);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .offer-card {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            border: 2px solid #FFD700;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .offer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.3);
+        }
+        .offer-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #FF6B35 0%, #FFD700 100%);
+            color: #000000;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+        .offer-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .offer-card:hover .offer-image {
+            transform: scale(1.05);
+        }
+        .offer-content {
+            padding: 1.5rem;
+        }
+        .offer-title {
+            font-size: 1.5rem;
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        .offer-description {
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        .offer-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 1rem;
+        }
+        .offer-price .original {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 1rem;
+            margin-right: 0.5rem;
+        }
+        .offer-price .discount {
+            color: #FF6B35;
+            font-size: 1.1rem;
+        }
+        .btn {
+            background: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+            color: #000000;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,215,0,0.3);
+        }
+        .no-offers {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #888;
+        }
+        .no-offers i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+        }
+        footer {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #FFD700;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        @media (max-width: 768px) {
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-gift"></i> JR's SHOP</h1>
+        <p>Offres Spéciales - Économisez sur les Meilleurs Produits</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="products.html"><i class="fas fa-box"></i> Produits</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li><a href="admin.html"><i class="fas fa-user"></i> Admin</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <section class="hero">
+            <h2><i class="fas fa-star"></i> Offres Spéciales</h2>
+            <p>Découvrez nos promotions exclusives sur les produits Apple. Profitez de réductions exceptionnelles et de conditions spéciales réservées à nos clients privilégiés.</p>
+        </section>
+        <section class="offers-section">
+            <div id="offers-container" class="offers-grid">
+                <!-- Offers will be loaded here -->
+            </div>
+            <div id="no-offers" class="no-offers" style="display: none;">
+                <i class="fas fa-gift"></i>
+                <h3>Aucune offre spéciale disponible pour le moment</h3>
+                <p>Revenez bientôt pour découvrir nos nouvelles promotions !</p>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <p>&copy; 2026 JR's SHOP. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+
+        async function loadSpecialOffers() {
+            try {
+                const response = await fetch(`${API_BASE}/special-offers`);
+                const offers = await response.json();
+
+                const container = document.getElementById('offers-container');
+                const noOffers = document.getElementById('no-offers');
+
+                if (offers.length === 0) {
+                    container.style.display = 'none';
+                    noOffers.style.display = 'block';
+                    return;
+                }
+
+                container.innerHTML = '';
+                offers.forEach(offer => {
+                    const offerCard = createOfferCard(offer);
+                    container.appendChild(offerCard);
+                });
+
+                container.style.display = 'grid';
+                noOffers.style.display = 'none';
+            } catch (error) {
+                console.error('Erreur lors du chargement des offres:', error);
+                document.getElementById('offers-container').innerHTML = '<p style="text-align: center; color: #FF6B35;">Erreur de chargement des offres spéciales.</p>';
+            }
+        }
+
+        function createOfferCard(offer) {
+            const card = document.createElement('div');
+            card.className = 'offer-card';
+
+            card.innerHTML = `
+                <div class="offer-badge">${offer.discount || 'PROMO'}</div>
+                <img src="${offer.image}" alt="${offer.name}" class="offer-image">
+                <div class="offer-content">
+                    <h3 class="offer-title">${offer.name}</h3>
+                    <p class="offer-description">${offer.description}</p>
+                    <div class="offer-price">
+                        ${offer.originalPrice ? `<span class="original">${offer.originalPrice}€</span>` : ''}
+                        <span>${offer.price}€</span>
+                        ${offer.discount ? `<span class="discount">(-${offer.discount})</span>` : ''}
+                    </div>
+                    <a href="products.html?search=${encodeURIComponent(offer.name)}" class="btn">
+                        <i class="fas fa-eye"></i> Voir le Produit
+                    </a>
+                </div>
+            `;
+
+            return card;
+        }
+
+        // Load offers when page loads
+        document.addEventListener('DOMContentLoaded', loadSpecialOffers);
+    </script>
+</body>
+</html>

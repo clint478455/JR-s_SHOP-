@@ -1,0 +1,916 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JR's SHOP - Contact & Support</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #FFFFFF;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: twinkle 3s infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+            z-index: 1;
+            position: relative;
+        }
+        header p {
+            font-size: 1.2rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            z-index: 1;
+            position: relative;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        nav {
+            background: rgba(0,0,0,0.9);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav li {
+            margin: 0 1rem;
+        }
+        nav a {
+            color: #00f2fe;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        nav a:hover {
+            color: #4facfe;
+            background: rgba(0, 242, 254, 0.2);
+            transform: translateY(-2px);
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .contact-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 242, 254, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 20px 40px rgba(0, 242, 254, 0.2);
+        }
+        .contact-section h2 {
+            color: #00f2fe;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .info-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(0, 242, 254, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+        }
+        .info-item i {
+            font-size: 2rem;
+            color: #00f2fe;
+            margin-bottom: 1rem;
+        }
+        .info-item h3 {
+            color: #00f2fe;
+            margin-bottom: 0.5rem;
+        }
+        .info-item p {
+            color: #FFFFFF;
+        }
+        .contact-form {
+            background: rgba(0, 242, 254, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            color: #00f2fe;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(0, 242, 254, 0.3);
+            border-radius: 10px;
+            background: rgba(0,0,0,0.5);
+            color: #FFFFFF;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00f2fe;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        .btn {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #000000;
+            border: 2px solid #00f2fe;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: bold;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .btn:hover::before {
+            left: 100%;
+        }
+        .btn:hover {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 242, 254, 0.5);
+            border-color: #4facfe;
+        }
+        .btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+        footer {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #FFD700;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            position: relative;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FFD700, #FF6B35, #F7931E);
+        }
+        .social-links {
+            margin-top: 1rem;
+        }
+        .social-links a {
+            color: #FFD700;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: all 0.3s;
+        }
+        .social-links a:hover {
+            color: #FFFFFF;
+            transform: scale(1.2);
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1001;
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: #00f2fe;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        .hamburger.active div:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        .hamburger.active div:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active div:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+        .mobile-menu.active {
+            display: flex;
+        }
+        .mobile-menu a {
+            color: #00f2fe;
+            text-decoration: none;
+            font-size: 1.5rem;
+            margin: 1rem 0;
+            padding: 1rem 2rem;
+            border: 2px solid #00f2fe;
+            border-radius: 10px;
+            transition: all 0.3s;
+            display: block;
+            text-align: center;
+        }
+        .mobile-menu a:hover {
+            background: #00f2fe;
+            color: #000000;
+        }
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(76,175,80,0.3);
+            z-index: 3000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            font-weight: bold;
+            max-width: 400px;
+            word-wrap: break-word;
+        }
+        .notification.show {
+            transform: translateX(0);
+        }
+        .notification.success {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            box-shadow: 0 4px 20px rgba(76,175,80,0.3);
+        }
+        .notification.error {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            box-shadow: 0 4px 20px rgba(244,67,54,0.3);
+        }
+
+        /* Chat System Styles */
+        .chat-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+            animation: float 3s ease-in-out infinite;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        .chat-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 242, 254, 0.5);
+        }
+        .chat-notification {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #FF6B35;
+            color: #FFFFFF;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: none;
+        }
+        .chat-modal {
+            display: none;
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.1) 0%, rgba(79, 172, 254, 0.1) 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 242, 254, 0.3);
+            z-index: 1001;
+            flex-direction: column;
+            border: 2px solid #00f2fe;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .chat-modal.active {
+            display: flex;
+        }
+        .chat-header {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #000000;
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            position: relative;
+        }
+        .chat-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #000000;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .chat-close:hover {
+            transform: scale(1.2);
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: rgba(0,0,0,0.1);
+        }
+        .chat-message {
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        .chat-message.user {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #000000;
+            margin-left: auto;
+            text-align: right;
+        }
+        .chat-message.seller {
+            background: rgba(0, 242, 254, 0.1);
+            color: #FFFFFF;
+            margin-right: auto;
+        }
+        .chat-input-area {
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid rgba(0, 242, 254, 0.3);
+        }
+        .chat-input-container {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid rgba(0, 242, 254, 0.3);
+            border-radius: 20px;
+            background: rgba(0,0,0,0.5);
+            color: #FFFFFF;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .chat-input:focus {
+            border-color: #00f2fe;
+            background: rgba(0, 242, 254, 0.1);
+        }
+        .chat-send-btn {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #000000;
+            transition: all 0.3s;
+        }
+        .chat-send-btn:hover {
+            transform: scale(1.1);
+        }
+        .chat-typing {
+            padding: 0.5rem 1rem;
+            color: #00f2fe;
+            font-style: italic;
+            display: none;
+        }
+        .chat-online-status {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .chat-online-dot {
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .contact-section {
+                padding: 2rem 1rem;
+            }
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+            .hamburger {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="hamburger" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <h1><i class="fas fa-headset"></i> JR's SHOP</h1>
+        <p>Contact & Support - Nous sommes là pour vous aider</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="products.html"><i class="fas fa-box"></i> Produits</a></li>
+            <li><a href="#about"><i class="fas fa-info-circle"></i> À propos</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li><a href="Sponsor.html"><i class="fas fa-handshake"></i> Sponsors</a></li>
+        </ul>
+    </nav>
+    <div class="mobile-menu">
+        <a href="index.html"><i class="fas fa-home"></i> Accueil</a>
+        <a href="products.html"><i class="fas fa-box"></i> Produits</a>
+        <a href="#about"><i class="fas fa-info-circle"></i> À propos</a>
+        <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+        <a href="Sponsor.html"><i class="fas fa-handshake"></i> Sponsors</a>
+    </div>
+    <div class="container">
+        <div class="back-btn">
+            <button class="btn" onclick="window.location.href='index.html'"><i class="fas fa-arrow-left"></i> Retour à l'Accueil</button>
+        </div>
+        <section class="contact-section">
+            <h2><i class="fas fa-comments"></i> Contactez-Nous</h2>
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <h3>Téléphone</h3>
+                    <p>+225 XX XX XX XX XX</p>
+                    <p>Lun-Ven: 9h-18h</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>support@jrshop.ci</p>
+                    <p>Réponse sous 24h</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Adresse</h3>
+                    <p>Abidjan, Côte d'Ivoire</p>
+                    <p>Livraison disponible</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <h3>Support</h3>
+                    <p>24/7 en ligne</p>
+                    <p>Chat en direct</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3 style="color: #FFD700; text-align: center; margin-bottom: 2rem;"><i class="fas fa-paper-plane"></i> Envoyez-nous un message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Nom complet *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject"><i class="fas fa-tag"></i> Sujet *</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message"><i class="fas fa-comment"></i> Message *</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <div style="text-align: center;">
+                        <button type="submit" class="btn">
+                            <i class="fas fa-paper-plane"></i> Envoyer le Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <p>&copy; 2026 JR's SHOP. Tous droits réservés.</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </footer>
+
+    <!-- Chat System -->
+    <button class="chat-btn" onclick="toggleChat()">
+        <i class="fas fa-comments"></i>
+        <span id="chat-notification" class="chat-notification"></span>
+    </button>
+
+    <div id="chat-modal" class="chat-modal">
+        <div class="chat-header">
+            <div class="chat-online-status">
+                <span class="chat-online-dot"></span>
+                En ligne
+            </div>
+            <span class="chat-close" onclick="closeChat()">&times;</span>
+            <h3>Chat avec le Vendeur</h3>
+        </div>
+        <div id="chat-messages" class="chat-messages"></div>
+        <div id="chat-typing" class="chat-typing">Le vendeur tape...</div>
+        <div class="chat-input-area">
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Tapez votre message..." onkeypress="handleChatKeyPress(event)">
+                <button class="chat-send-btn" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const hamburger = document.querySelector('.hamburger');
+            mobileMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Chat System Functions
+        let chatMessages = [];
+        let unreadMessages = 0;
+
+        function toggleChat() {
+            const modal = document.getElementById('chat-modal');
+            modal.classList.toggle('active');
+            if (modal.classList.contains('active')) {
+                document.getElementById('chat-input').focus();
+                unreadMessages = 0;
+                updateChatNotification();
+            }
+        }
+
+        function closeChat() {
+            document.getElementById('chat-modal').classList.remove('active');
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (message === '') return;
+
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+
+            // Show typing indicator
+            showTyping();
+
+            // Simulate seller response
+            setTimeout(() => {
+                hideTyping();
+                const responses = [
+                    "Bonjour ! Je suis là pour répondre à vos questions sur nos produits Apple. Quel modèle vous intéresse spécifiquement ?",
+                    "Nos produits sont garantis 1 an minimum. Tous nos iPhones sont reconditionnés professionnellement et testés. Que souhaitez-vous savoir d'autre ?",
+                    "La livraison est gratuite pour toute commande supérieure à 50.000 FCFA. Pour les commandes plus petites, les frais sont de 5.000 FCFA. Où souhaitez-vous être livré ?",
+                    "Bien sûr ! Je peux vous aider avec les détails sur nos produits. Avez-vous une question particulière sur les spécifications, les prix ou la disponibilité ?",
+                    "Tous nos appareils sont testés et garantis. Si vous avez un problème, nous le résolvons sous 24h. Quelle est votre préoccupation exacte ?",
+                    "Nous acceptons : Mobile Money (Orange, MTN, Moov), cartes bancaires Visa/Mastercard, et virements bancaires. Quelle méthode préférez-vous ?",
+                    "La livraison prend 2-3 jours ouvrables en Côte d'Ivoire. Pour Abidjan, c'est souvent le lendemain. Souhaitez-vous que je vérifie la disponibilité d'un produit spécifique ?",
+                    "Nos prix sont compétitifs et incluent la garantie. Par exemple, un iPhone 12 reconditionné démarre à 150.000 FCFA. Quel est votre budget ?",
+                    "Nous offrons un support technique 24/7. Si vous avez un problème avec votre achat, contactez-moi directement ici ou par email à support@jrshop.ci",
+                    "Merci pour votre intérêt ! Nos produits Apple sont originaux et garantis. Avez-vous des questions sur un modèle particulier ?"
+                ];
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                addMessage(randomResponse, 'seller');
+            }, 1000 + Math.random() * 2000);
+        }
+
+        function addMessage(text, sender) {
+            const messagesContainer = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}`;
+            messageDiv.textContent = text;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            // Store message
+            chatMessages.push({ text, sender, timestamp: new Date() });
+
+            // Update notification if chat is closed
+            if (!document.getElementById('chat-modal').classList.contains('active') && sender === 'seller') {
+                unreadMessages++;
+                updateChatNotification();
+            }
+        }
+
+        function showTyping() {
+            document.getElementById('chat-typing').style.display = 'block';
+        }
+
+        function hideTyping() {
+            document.getElementById('chat-typing').style.display = 'none';
+        }
+
+        function updateChatNotification() {
+            const notification = document.getElementById('chat-notification');
+            if (unreadMessages > 0) {
+                notification.textContent = unreadMessages > 9 ? '9+' : unreadMessages;
+                notification.style.display = 'flex';
+            } else {
+                notification.style.display = 'none';
+            }
+        }
+
+        // Load chat history from localStorage
+        function loadChatHistory() {
+            const saved = localStorage.getItem('jrshop_chat');
+            if (saved) {
+                chatMessages = JSON.parse(saved);
+                chatMessages.forEach(msg => {
+                    addMessage(msg.text, msg.sender);
+                });
+            }
+        }
+
+        // Save chat history to localStorage
+        function saveChatHistory() {
+            localStorage.setItem('jrshop_chat', JSON.stringify(chatMessages));
+        }
+
+        // Auto-save chat every 30 seconds
+        setInterval(saveChatHistory, 30000);
+
+        // Load chat history on page load
+        document.addEventListener('DOMContentLoaded', loadChatHistory);
+
+        // Input sanitization function
+        function sanitizeInput(input) {
+            return input.trim().replace(/[<>]/g, '').substring(0, 1000); // Remove < > and limit length
+        }
+
+        // Enhanced email validation
+        function isValidEmail(email) {
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return emailRegex.test(email) && email.length <= 254;
+        }
+
+        // Rate limiting for form submissions
+        let lastSubmissionTime = 0;
+        const SUBMISSION_COOLDOWN = 30000; // 30 seconds
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const now = Date.now();
+            if (now - lastSubmissionTime < SUBMISSION_COOLDOWN) {
+                showNotification('Veuillez attendre 30 secondes avant de soumettre un autre message.', 'error');
+                return;
+            }
+
+            const formData = new FormData(this);
+            let name = formData.get('name');
+            let email = formData.get('email');
+            let subject = formData.get('subject');
+            let message = formData.get('message');
+
+            // Sanitize inputs
+            name = sanitizeInput(name);
+            email = sanitizeInput(email);
+            subject = sanitizeInput(subject);
+            message = sanitizeInput(message);
+
+            // Comprehensive validation
+            if (!name || name.length < 2) {
+                showNotification('Le nom doit contenir au moins 2 caractères.', 'error');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showNotification('Veuillez entrer une adresse email valide.', 'error');
+                return;
+            }
+
+            if (!subject || subject.length < 5) {
+                showNotification('Le sujet doit contenir au moins 5 caractères.', 'error');
+                return;
+            }
+
+            if (!message || message.length < 10) {
+                showNotification('Le message doit contenir au moins 10 caractères.', 'error');
+                return;
+            }
+
+            // Check for suspicious content
+            const suspiciousPatterns = /(<script|javascript:|on\w+\s*=|data:text)/i;
+            if (suspiciousPatterns.test(name) || suspiciousPatterns.test(email) || suspiciousPatterns.test(subject) || suspiciousPatterns.test(message)) {
+                showNotification('Contenu suspect détecté. Veuillez vérifier vos données.', 'error');
+                return;
+            }
+
+            // Honeypot check (hidden field)
+            const honeypot = formData.get('website');
+            if (honeypot) {
+                // Silently ignore bot submissions
+                return;
+            }
+
+            lastSubmissionTime = now;
+
+            // Simulate form submission
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+
+            // Simulate API call with additional security measures
+            setTimeout(() => {
+                // Log sanitized data (in real app, this would be sent securely)
+                console.log('Form submission:', { name, email, subject, message });
+
+                showNotification('Votre message a été envoyé avec succès! Nous vous répondrons sous 24h.', 'success');
+                this.reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Envoyer le Message';
+            }, 2000);
+        });
+
+        // Real-time validation feedback
+        document.querySelectorAll('#contactForm input, #contactForm textarea').forEach(field => {
+            field.addEventListener('blur', function() {
+                const value = sanitizeInput(this.value);
+                const errorElement = this.parentElement.querySelector('.field-error');
+
+                if (this.hasAttribute('required') && !value) {
+                    showFieldError(this, 'Ce champ est obligatoire.');
+                } else if (this.type === 'email' && value && !isValidEmail(value)) {
+                    showFieldError(this, 'Adresse email invalide.');
+                } else if (this.name === 'name' && value && value.length < 2) {
+                    showFieldError(this, 'Minimum 2 caractères.');
+                } else if (this.name === 'subject' && value && value.length < 5) {
+                    showFieldError(this, 'Minimum 5 caractères.');
+                } else if (this.name === 'message' && value && value.length < 10) {
+                    showFieldError(this, 'Minimum 10 caractères.');
+                } else {
+                    clearFieldError(this);
+                }
+            });
+        });
+
+        function showFieldError(field, message) {
+            clearFieldError(field);
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'field-error';
+            errorDiv.textContent = message;
+            errorDiv.style.color = '#f44336';
+            errorDiv.style.fontSize = '0.9rem';
+            errorDiv.style.marginTop = '0.25rem';
+            field.parentElement.appendChild(errorDiv);
+            field.style.borderColor = '#f44336';
+        }
+
+        function clearFieldError(field) {
+            const existingError = field.parentElement.querySelector('.field-error');
+            if (existingError) {
+                existingError.remove();
+            }
+            field.style.borderColor = '';
+        }
+    </script>
+</body>
+</html>
